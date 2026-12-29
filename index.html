@@ -1,0 +1,221 @@
+
+
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ملف القضية 2027</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{
+
+margin:0;min-height:100vh;
+
+background:radial-gradient(ellipse at top,#242033,#090910 65%);
+
+color:#f5ead5;font-family:Arial,sans-serif;
+
+display:flex;justify-content:center;align-items:center;
+
+padding:22px;
+
+}
+
+.box{
+
+width:100%;max-width:440px;
+
+border:1px solid #88704b;
+
+background:#111119eF;
+
+padding:30px 22px;border-radius:15px;
+
+text-align:center;
+
+box-shadow:0 0 40px #000;
+
+}
+
+.tag{color:#c5a66e;letter-spacing:3px;font-size:12px}
+
+h1{color:#d9bb82;font-size:30px;margin:20px 0}
+
+p{line-height:2;color:#d2c8b8}
+
+button{
+
+background:linear-gradient(135deg,#c6a36a,#8d7044);
+
+color:#17120b;border:0;border-radius:8px;
+
+padding:14px 25px;font-size:16px;
+
+font-weight:bold;width:100%;margin-top:18px;
+
+cursor:pointer;
+
+}
+
+input{
+
+width:100%;padding:14px;margin-top:15px;
+
+background:#20202b;border:1px solid #8b754f;
+
+border-radius:8px;color:white;text-align:center;
+
+font-size:18px;
+
+}
+
+.small{font-size:12px;color:#9d927e;margin-top:25px}
+
+.hidden{display:none}
+
+.number{color:#c5a66e;font-size:13px;margin-bottom:20px}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="box">
+
+<section id="start">
+
+<div class="tag">CLASSIFIED • 2027</div>
+
+<h1>ملف القضية 2027</h1>
+
+<p>هناك قضية لم تُغلق بعد...</p>
+
+<p>ورسالة وصلت من المستقبل، لكن الوصول إليها ليس متاحاً للجميع.</p>
+
+<p>تم اختيارك للتحقيق في هذا الملف.</p>
+
+<button onclick="show('clue')">فتح الملف السري</button>
+
+<div class="small">ملف خاص • يمنع إغلاق التحقيق</div>
+
+</section>
+
+<section id="clue" class="hidden">
+
+<div class="number">المرحلة 01 — بداية التحقيق</div>
+
+<h1>الدليل الأول</h1>
+
+<p>شيء لا تستطيع إيقافه،<br>
+
+يمر على الجميع بنفس السرعة،<br>
+
+وكلما مضى منه شيء لن يعود.</p>
+
+<p>ما هو؟</p>
+
+<input id="answer" placeholder="اكتب إجابتك هنا">
+
+<button onclick="checkAnswer()">تأكيد الإجابة</button>
+
+<p id="hint"></p>
+
+</section>
+
+<section id="vault" class="hidden">
+
+<div class="number">المرحلة 02 — الوصول إلى الخزنة</div>
+
+<h1>تم العثور على الخزنة</h1>
+
+<p>أمامك رسالة قادمة من المستقبل.</p>
+
+<p>لكن الخزنة تحتاج إلى رمز سري مكوّن من أربعة أرقام.</p>
+
+<input id="password" type="password" inputmode="numeric" maxlength="4" placeholder="••••">
+
+<button onclick="openVault()">فتح الخزنة</button>
+
+<p id="error"></p>
+
+</section>
+
+<section id="letter" class="hidden">
+
+<div class="tag">30 • 12 • 2027</div>
+
+<h1>رسالة من المستقبل</h1>
+
+<p>إلى صاحبة هذا الملف...</p>
+
+<p>ها نحن نصل إلى نهاية عام جديد، وسنة أخرى مليئة بالأيام والحكايات.</p>
+
+<p>أتمنى أن تكون سنتك القادمة أجمل من كل أمنياتك، وأن تجدي فيها من الفرح ما يستحق قلبك.</p>
+
+<p>وهذه ليست نهاية القضية...</p>
+
+<p>بل بداية حكاية جديدة.</p>
+
+<div class="small">انتهى الملف — القضية مغلقة مؤقتاً</div>
+
+</section>
+
+</div>
+
+<script>
+
+function show(id){
+
+document.querySelectorAll('section').forEach(s=>s.classList.add('hidden'));
+
+document.getElementById(id).classList.remove('hidden');
+
+}
+
+function checkAnswer(){
+
+let a=document.getElementById('answer').value.trim();
+
+if(a==="الوقت" || a==="وقت"){
+
+show('vault');
+
+}else{
+
+document.getElementById('hint').textContent="الإجابة غير صحيحة.. حاول مرة أخرى.";
+
+}
+
+}
+
+function openVault(){
+
+let p=document.getElementById('password').value;
+
+if(p==="2027"){
+
+show('letter');
+
+}else{
+
+document.getElementById('error').textContent="الرمز غير صحيح. أعد المحاولة.";
+
+}
+
+}
+
+</script>
+
+</body>
+
+</html>
